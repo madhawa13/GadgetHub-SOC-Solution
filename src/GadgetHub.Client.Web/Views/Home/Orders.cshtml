@@ -1,0 +1,146 @@
+@model List<GadgetHub.Shared.DTOs.OrderDto>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="display-4">My Orders</h1>
+        <p class="lead">Track your orders and view order history.</p>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var order in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Order #@order.Id</h6>
+                        <span class="badge bg-@GetStatusBadgeClass(order.Status)">@order.Status</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Order Date:</strong> @order.OrderDate.ToString("MMM dd, yyyy")</p>
+                                <p class="mb-1"><strong>Total Amount:</strong> $@order.TotalAmount.ToString("F2")</p>
+                                @if (order.EstimatedDeliveryDate.HasValue)
+                                {
+                                    <p class="mb-1"><strong>Est. Delivery:</strong> @order.EstimatedDeliveryDate.Value.ToString("MMM dd, yyyy")</p>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Items (@order.Items.Count)</h6>
+                                @foreach (var item in order.Items.Take(3))
+                                {
+                                    <small class="d-block">@item.ProductName x @item.Quantity</small>
+                                }
+                                @if (order.Items.Count > 3)
+                                {
+                                    <small class="text-muted">... and @(order.Items.Count - 3) more</small>
+                                }
+                            </div>
+                        </div>
+                        
+                        @if (order.DistributorOrders.Any())
+                        {
+                            <hr>
+                            <h6>Distributor Orders</h6>
+                            @foreach (var distOrder in order.DistributorOrders)
+                            {
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small">@distOrder.DistributorName</span>
+                                    <span class="badge bg-@GetDistributorStatusBadgeClass(distOrder.Status) small">@distOrder.Status</span>
+                                </div>
+                                @if (!string.IsNullOrEmpty(distOrder.DistributorOrderId))
+                                {
+                                    <small class="text-muted d-block">ID: @distOrder.DistributorOrderId</small>
+                                }
+                            }
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("OrderTracking", new { orderId = order.Id })" class="btn btn-sm btn-outline-primary">
+                            Track Order
+                        </a>
+                        @if (order.Status == "Pending" || order.Status == "Processing")
+                        {
+                            <button class="btn btn-sm btn-outline-danger" onclick="cancelOrder(@order.Id)">
+                                Cancel Order
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h5>No Orders Found</h5>
+                <p class="mb-0">You haven't placed any orders yet. <a href="@Url.Action("Index")" class="alert-link">Start shopping</a> to place your first order!</p>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                $.ajax({
+                    url: `/Home/CancelOrder/${orderId}`,
+                    type: 'POST',
+                    success: function(response) {
+                        if (response.success) {
+                            alert('Order cancelled successfully');
+                            location.reload();
+                        } else {
+                            alert('Failed to cancel order: ' + response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('Error cancelling order');
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+@functions {
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "warning",
+            "Processing" => "info",
+            "Confirmed" => "primary",
+            "Shipped" => "success",
+            "Delivered" => "success",
+            "Cancelled" => "danger",
+            "Failed" => "danger",
+            _ => "secondary"
+        };
+    }
+
+    private string GetDistributorStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "warning",
+            "Placed" => "info",
+            "Confirmed" => "primary",
+            "Shipped" => "success",
+            "Delivered" => "success",
+            "Cancelled" => "danger",
+            "Failed" => "danger",
+            _ => "secondary"
+        };
+    }
+}

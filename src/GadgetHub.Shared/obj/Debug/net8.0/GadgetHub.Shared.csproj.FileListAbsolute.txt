@@ -1,0 +1,11 @@
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\bin\Debug\net8.0\GadgetHub.Shared.deps.json
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\bin\Debug\net8.0\GadgetHub.Shared.dll
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\bin\Debug\net8.0\GadgetHub.Shared.pdb
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.AssemblyInfoInputs.cache
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.AssemblyInfo.cs
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.csproj.CoreCompileInputs.cache
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.dll
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\refint\GadgetHub.Shared.dll
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\GadgetHub.Shared.pdb
+C:\Users\User\icbt soc2\src\GadgetHub.Shared\obj\Debug\net8.0\ref\GadgetHub.Shared.dll
